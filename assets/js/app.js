@@ -34,7 +34,7 @@
       const promoTitle = promoBanner && promoBanner.querySelector("h2");
       const promoText = promoBanner && promoBanner.querySelector(".promo-copy p:last-child");
       if (promoTitle) promoTitle.textContent = "Offre Nouvelle Année terminée";
-      if (promoText) promoText.textContent = "Le discount de 20% a pris fin le 31 janvier 2027.";
+      if (promoText) promoText.textContent = "Le discount de 50% a pris fin le 31 janvier 2027.";
       return;
     }
     const totalSeconds = Math.floor(remaining / 1000);
@@ -72,7 +72,7 @@
       email: formData.get("email"),
       phone: formData.get("phone"),
       date: formData.get("date"),
-      offre: Date.now() <= promoEnd.getTime() ? "Nouvelle Année 2027 — discount 20%" : "Tarif standard",
+      offre: Date.now() <= promoEnd.getTime() ? "Nouvelle Année 2027 — discount 50%" : "Tarif standard",
       _subject: "Nouvelle inscription — Geek Elite Trading",
       _template: "table",
       _captcha: "false",
@@ -292,7 +292,7 @@
       showMessage(error.message || "Impossible d'envoyer le formulaire.", "err");
     } finally {
       button.disabled = false;
-      button.textContent = "Profiter du −20% et m’inscrire";
+      button.textContent = "Profiter du −50% et m’inscrire";
     }
   });
 })();
