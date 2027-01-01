@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Geek Elite Trading — Formation professionnelle en trading. Inscrivez-vous et choisissez la date qui vous convient.">
+  <meta name="description" content="Geek Elite Trading — Formation professionnelle en trading. Offre Nouvelle Année : 20% de réduction jusqu'au 31 janvier 2027.">
   <title>Geek Elite Trading — Formation Trading</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,17 +31,34 @@
     </nav>
   </header>
 
+  <section class="promo-banner" id="offre" aria-label="Offre Nouvelle Année">
+    <div class="promo-inner">
+      <div class="promo-copy">
+        <p class="promo-kicker">Offre Nouvelle Année 2027</p>
+        <h2>−20% sur la formation</h2>
+        <p>Profitez du discount jusqu’au 31 janvier 2027. Places limitées.</p>
+      </div>
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="countdown-item"><strong id="cd-days">00</strong><span>Jours</span></div>
+        <div class="countdown-item"><strong id="cd-hours">00</strong><span>Heures</span></div>
+        <div class="countdown-item"><strong id="cd-mins">00</strong><span>Min</span></div>
+        <div class="countdown-item"><strong id="cd-secs">00</strong><span>Sec</span></div>
+      </div>
+      <a href="#inscription" class="btn btn-gold" id="promo-cta">Profiter du discount</a>
+    </div>
+  </section>
+
   <main>
     <section id="accueil" class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Formation professionnelle · Places limitées</p>
+        <p class="eyebrow">Nouvelle Année · −20% jusqu’au 31 janvier 2027</p>
         <h1>Maîtrisez les marchés.<br><em>Tradez avec méthode.</em></h1>
         <p class="hero-lead">
           Geek Elite Trading forme les traders ambitieux à une approche structurée,
           disciplinée et applicable dès la première séance.
         </p>
         <div class="hero-actions">
-          <a href="#inscription" class="btn btn-gold">Réserver ma place</a>
+          <a href="#inscription" class="btn btn-gold">Profiter du −20%</a>
           <a href="#programme" class="btn btn-ghost">Voir le programme</a>
         </div>
         <ul class="hero-stats">
@@ -267,10 +284,11 @@
     <section id="inscription" class="section form-section">
       <div class="form-wrap">
         <div class="form-intro">
-          <p class="eyebrow">Inscription</p>
+          <p class="eyebrow">Inscription · Offre −20%</p>
           <h2>Réservez votre session</h2>
           <p>
-            Remplissez le formulaire. Nous recevons votre demande instantanément
+            Inscrivez-vous avant le 31 janvier 2027 pour profiter du discount
+            Nouvelle Année de 20%. Nous recevons votre demande instantanément
             et vous recontactons pour confirmer la date.
           </p>
         </div>
@@ -300,7 +318,7 @@
           </label>
           <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn btn-gold btn-full" id="submit-btn">
-            Envoyer ma demande
+            Profiter du −20% et m’inscrire
           </button>
           <p class="form-note">Vos informations sont envoyées uniquement à Geek Elite Trading. Aucun spam.</p>
           <p id="form-message" class="form-message" role="status" hidden></p>

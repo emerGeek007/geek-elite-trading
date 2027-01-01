@@ -9,6 +9,44 @@
   const iso = today.toISOString().slice(0, 10);
   dateInput.min = iso;
 
+  const promoEnd = new Date(2027, 0, 31, 23, 59, 59);
+  const promoBanner = document.getElementById("offre");
+  const promoCta = document.getElementById("promo-cta");
+  const cdDays = document.getElementById("cd-days");
+  const cdHours = document.getElementById("cd-hours");
+  const cdMins = document.getElementById("cd-mins");
+  const cdSecs = document.getElementById("cd-secs");
+
+  function pad(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    if (!cdDays) return;
+    const remaining = promoEnd.getTime() - Date.now();
+    if (remaining <= 0) {
+      cdDays.textContent = "00";
+      cdHours.textContent = "00";
+      cdMins.textContent = "00";
+      cdSecs.textContent = "00";
+      if (promoBanner) promoBanner.classList.add("is-ended");
+      if (promoCta) promoCta.textContent = "S'inscrire";
+      const promoTitle = promoBanner && promoBanner.querySelector("h2");
+      const promoText = promoBanner && promoBanner.querySelector(".promo-copy p:last-child");
+      if (promoTitle) promoTitle.textContent = "Offre Nouvelle Année terminée";
+      if (promoText) promoText.textContent = "Le discount de 20% a pris fin le 31 janvier 2027.";
+      return;
+    }
+    const totalSeconds = Math.floor(remaining / 1000);
+    cdDays.textContent = pad(Math.floor(totalSeconds / 86400));
+    cdHours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+    cdMins.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+    cdSecs.textContent = pad(totalSeconds % 60);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
   function showMessage(text, type) {
     message.hidden = false;
     message.className = "form-message " + type;
@@ -34,6 +72,7 @@
       email: formData.get("email"),
       phone: formData.get("phone"),
       date: formData.get("date"),
+      offre: Date.now() <= promoEnd.getTime() ? "Nouvelle Année 2027 — discount 20%" : "Tarif standard",
       _subject: "Nouvelle inscription — Geek Elite Trading",
       _template: "table",
       _captcha: "false",
@@ -253,7 +292,7 @@
       showMessage(error.message || "Impossible d'envoyer le formulaire.", "err");
     } finally {
       button.disabled = false;
-      button.textContent = "Envoyer ma demande";
+      button.textContent = "Profiter du −20% et m’inscrire";
     }
   });
 })();
